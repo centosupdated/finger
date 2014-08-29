@@ -3,7 +3,7 @@
 Summary: The finger client
 Name: finger
 Version: 0.17
-Release: 51%{?dist}
+Release: 52%{?dist}
 License: BSD
 Group: Applications/Internet
 
@@ -44,6 +44,7 @@ from other systems.
 %package server
 Summary: The finger daemon
 Group: System Environment/Daemons
+Requires:         finger
 Requires:         systemd
 Requires(post):   systemd
 Requires(preun):  systemd
@@ -135,6 +136,9 @@ make INSTALLROOT=%{buildroot} install
 
 
 %changelog
+* Tue Aug 19 2014 Tomas Hozza <thozza@redhat.com> - 0.17-52
+- server subpackage now requires the finger utility (#1095356)
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.17-51
 - Mass rebuild 2014-01-24
 
